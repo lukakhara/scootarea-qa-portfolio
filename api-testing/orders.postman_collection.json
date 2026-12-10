@@ -1,0 +1,335 @@
+{
+  "info": {
+    "_postman_id": "a37860d1-decf-4e76-bfe9-b5394e867d64",
+    "name": "orders",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56675504",
+    "_collection_link": "https://go.postman.co/collection/56675504-a37860d1-decf-4e76-bfe9-b5394e867d64?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Create Order Without Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Unauthenticated order request is rejected\", () => {",
+              "    pm.response.to.have.status(401);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"delivery\": \"DELIVERY\",\r\n    \"customerFirstName\": \"Luka\",\r\n    \"customerLastName\": \"Kharaishvili\",\r\n    \"customerEmail\": \"luka1@example.com\",\r\n    \"customerPhone\": \"+995555123456\",\r\n    \"items\": [{\"productType\": \"SPARE_PART\",\"productId\": \"77284a37-c726-44b2-92a5-34490acd20a7\", \"quantity\": 1 }],\r\n    \"city\": \"Tbilisi\",\r\n    \"street\": \"Rustaveli Avenue 12\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://scootarea-backend.onrender.com/api/orders/",
+          "protocol": "https",
+          "host": [
+            "scootarea-backend",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "orders",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Order Successful",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Order created successfully\", () => {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              "",
+              "",
+              "const body = pm.response.json();",
+              "",
+              "",
+              "",
+              "// 1. Response structure",
+              "pm.test(\"Order response contains an object\", () => {",
+              "    pm.expect(body).to.be.an(\"object\");",
+              "});",
+              "",
+              "",
+              "",
+              "// 2. Order ID",
+              "pm.test(\"Order has a valid ID\", () => {",
+              "    pm.expect(body.id).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "",
+              "// 3. Order status",
+              "pm.test(\"Order status is PENDING\", () => {",
+              "    pm.expect(body.status).to.eql(\"PENDING\");",
+              "});",
+              "",
+              "// 4. Delivery method",
+              "pm.test(\"Order delivery method is valid\", () => {",
+              "    pm.expect(body.delivery).to.eql(\"DELIVERY\");",
+              "});",
+              "",
+              "// 5. Customer information",
+              "pm.test(\"Order contains customer information\", () => {",
+              "    pm.expect(body.customerFirstName).to.be.a(\"string\").and.not.empty;",
+              "    pm.expect(body.customerLastName).to.be.a(\"string\").and.not.empty;",
+              "    pm.expect(body.customerEmail).to.be.a(\"string\");",
+              "    pm.expect(body.customerEmail).to.match(",
+              "        /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/",
+              "    );",
+              "    pm.expect(body.customerPhone).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "",
+              "// 6. Address information",
+              "pm.test(\"Order contains delivery address\", () => {",
+              "    pm.expect(body.country).to.be.a(\"string\").and.not.empty;",
+              "    pm.expect(body.city).to.be.a(\"string\").and.not.empty;",
+              "    pm.expect(body.street).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "",
+              "// 7. Price calculations",
+              "pm.test(\"Order total price is calculated correctly\", () => {",
+              "    const subtotal = Number(body.subtotal);",
+              "    const deliveryFee = Number(body.deliveryFee);",
+              "    const totalPrice = Number(body.totalPrice);",
+              "",
+              "    pm.expect(subtotal).to.be.a(\"number\").and.not.NaN;",
+              "    pm.expect(deliveryFee).to.be.a(\"number\").and.not.NaN;",
+              "    pm.expect(totalPrice).to.be.a(\"number\").and.not.NaN;",
+              "",
+              "    pm.expect(totalPrice).to.be.closeTo(",
+              "        subtotal + deliveryFee,",
+              "        0.001",
+              "    );",
+              "});",
+              "",
+              "// 8. Order items",
+              "pm.test(\"Order contains at least one item\", () => {",
+              "    pm.expect(body.items).to.be.an(\"array\").that.is.not.empty;",
+              "});",
+              "",
+              "// 9. First order item",
+              "pm.test(\"Order item contains valid product information\", () => {",
+              "    const item = body.items[0];",
+              "",
+              "    pm.expect(item.productName).to.be.a(\"string\").and.not.empty;",
+              "    pm.expect(item.productType).to.be.oneOf([",
+              "        \"SCOOTER\",",
+              "        \"ACCESSORY\",",
+              "        \"SPARE_PART\"",
+              "    ]);",
+              "",
+              "    pm.expect(item.quantity).to.be.a(\"number\");",
+              "    pm.expect(item.quantity).to.be.above(0);",
+              "",
+              "    pm.expect(Number(item.unitPrice)).to.be.above(0);",
+              "});",
+              "",
+              "// 10. Timestamps",
+              "pm.test(\"Order contains valid timestamps\", () => {",
+              "    pm.expect(Date.parse(body.createdAt)).to.not.be.NaN;",
+              "    pm.expect(Date.parse(body.updatedAt)).to.not.be.NaN;",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "sid={{userSession}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"delivery\": \"DELIVERY\",\r\n    \"customerFirstName\": \"Luka\",\r\n    \"customerLastName\": \"Kharaishvili\",\r\n    \"customerEmail\": \"luka1@example.com\",\r\n    \"customerPhone\": \"+995555123456\",\r\n    \"items\": [{\"productType\": \"SPARE_PART\",\"productId\": \"77284a37-c726-44b2-92a5-34490acd20a7\", \"quantity\": 1 }],\r\n    \"city\": \"Tbilisi\",\r\n    \"street\": \"Rustaveli Avenue 12\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://scootarea-backend.onrender.com/api/orders/",
+          "protocol": "https",
+          "host": [
+            "scootarea-backend",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "orders",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Missing Required Fields",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Missing required fields are rejected\", () => {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+              "});",
+              "",
+              "pm.test(\"Validation errors are returned\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body).to.have.property(\"errors\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "sid={{userSession}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"delivery\": \"DELIVERY\",\r\n    \"customerFirstName\": \"Luka\",\r\n    \"customerLastName\": \"Kharaishvili\",\r\n    \"customerEmail\": \"luka1@example.com\",\r\n    \"customerPhone\": \"+995555123456\",\r\n    //No Items\r\n    \"city\": \"Tbilisi\",\r\n    \"street\": \"Rustaveli Avenue 12\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://scootarea-backend.onrender.com/api/orders/",
+          "protocol": "https",
+          "host": [
+            "scootarea-backend",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "orders",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Buy Out-of-Stock Product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Out-of-stock purchase is rejected\", () => {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 409]);",
+              "});",
+              "",
+              "pm.test(\"Response explains purchase failure\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body).to.have.property(\"message\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "sid={{userSession}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"delivery\": \"DELIVERY\",\r\n    \"customerFirstName\": \"Luka\",\r\n    \"customerLastName\": \"Kharaishvili\",\r\n    \"customerEmail\": \"luka1@example.com\",\r\n    \"customerPhone\": \"+995555123456\",\r\n    \"items\": [{\"productType\": \"SPARE_PART\",\"productId\": \"4d143724-4e61-40ea-bf91-9f26e389dd7c\",\"quantity\": 15 }],\r\n    \"city\": \"Tbilisi\",\r\n    \"street\": \"Rustaveli Avenue 12\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://scootarea-backend.onrender.com/api/orders/",
+          "protocol": "https",
+          "host": [
+            "scootarea-backend",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "orders",
+            ""
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

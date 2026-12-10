@@ -1,0 +1,290 @@
+{
+  "info": {
+    "_postman_id": "1b7d9eba-a409-4112-bb0b-b08f7f4fc69a",
+    "name": "Authentication",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56675504",
+    "_collection_link": "https://go.postman.co/collection/56675504-1b7d9eba-a409-4112-bb0b-b08f7f4fc69a?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Register - Successful",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Registration successful\", () => {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              "",
+              "pm.test(\"Response is JSON\", () => {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "pm.test(\"Response contains user information\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.id).to.exist;",
+              "    pm.expect(body.role).to.exist;",
+              "    pm.expect(body.createdAt).to.exist;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstName\": \"Luka\",\r\n    \"lastName\": \"Kharaishvili\",\r\n    \"email\": \"luka2@example.com\",\r\n    \"password\": \"SecurePassword12345!\",\r\n    \"phone\": \"+995555123456\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://scootarea-backend.onrender.com/api/auth/register",
+          "protocol": "https",
+          "host": [
+            "scootarea-backend",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Register - Invalid",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Invalid registration is rejected\", () => {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 422]);",
+              "});",
+              "",
+              "pm.test(\"Validation error is returned\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body).to.have.property(\"errors\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstName\": \"Luka\",\r\n    \"lastName\": \"Kharaishvili\",\r\n    \"email\": \"luka123@\",\r\n    \"password\": \"1234567\",\r\n    \"phone\": \"+995555123456\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://scootarea-backend.onrender.com/api/auth/register",
+          "protocol": "https",
+          "host": [
+            "scootarea-backend",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login - Successful",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Login successful\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response contains authenticated user\", () => {",
+              "    const body = pm.response.json();",
+              "    ",
+              "    pm.expect(body.firstname).to.be.a(\"string\").and.not.empty;",
+              "    pm.expect(body.lastname).to.be.a(\"string\").and.not.empty;",
+              "    pm.expect(body.role).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "",
+              "pm.test(\"Login returns successful status\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Authentication cookies are set\", () => {",
+              "    const cookies = pm.response.headers",
+              "        .all()",
+              "        .filter(h => h.key.toLowerCase() === \"set-cookie\");",
+              "",
+              "    pm.expect(cookies.length).to.be.greaterThan(0);",
+              "});",
+              "",
+              "pm.test(\"Cookie contains HttpOnly attribute\", () => {",
+              "    const cookies = pm.response.headers",
+              "        .all()",
+              "        .filter(h => h.key.toLowerCase() === \"set-cookie\");",
+              "",
+              "    pm.expect(",
+              "        cookies.some(c => /httponly/i.test(c.value))",
+              "    ).to.be.true;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"luka1@example.com\",\r\n    \"password\": \"SecurePassword12345!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://scootarea-backend.onrender.com/api/auth/login",
+          "protocol": "https",
+          "host": [
+            "scootarea-backend",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login - wrong password",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Invalid credentials are rejected\", () => {",
+              "    pm.response.to.have.status(401);",
+              "});",
+              "",
+              "pm.test(\"Error message is returned\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body).to.have.property(\"message\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"luka1@example.com\",\r\n    \"password\": \"Secure12345!\"\r\n    //valid password SecurePassword12345!\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://scootarea-backend.onrender.com/api/auth/login",
+          "protocol": "https",
+          "host": [
+            "scootarea-backend",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Duplicate Email",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Duplicate email registration is rejected\", () => {",
+              "    pm.expect(pm.response.code).to.be.oneOf([400, 409]);",
+              "});",
+              "",
+              "pm.test(\"Duplicate registration returns an error\", () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body).to.have.property(\"message\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstName\": \"Luka\",\r\n    \"lastName\": \"Kharaishvili\",\r\n    \"email\": \"luka1@example.com\",\r\n    \"password\": \"SecurePassword12345!\",\r\n    \"phone\": \"+995555123456\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://scootarea-backend.onrender.com/api/auth/register",
+          "protocol": "https",
+          "host": [
+            "scootarea-backend",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

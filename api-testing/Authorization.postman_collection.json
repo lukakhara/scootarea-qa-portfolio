@@ -1,0 +1,256 @@
+{
+  "info": {
+    "_postman_id": "9cc6c714-993e-4c2c-a0d5-0a6175bff045",
+    "name": "Authorization",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56675504",
+    "_collection_link": "https://go.postman.co/collection/56675504-9cc6c714-993e-4c2c-a0d5-0a6175bff045?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Access Without Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Unauthenticated access is denied\", () => {",
+              "    pm.response.to.have.status(401);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://scootarea-backend.onrender.com/api/orders/me",
+          "protocol": "https",
+          "host": [
+            "scootarea-backend",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "orders",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Regular User - Admin Access",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Regular user cannot create products\", () => {",
+              "    pm.response.to.have.status(403);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "s%3ARcLcvQRoHVsx1DAJBckLkCtd7V1mL9VF.Wdgjifr1bCdXCR%2F7POCfpxZ7F%2FhZyrMeTTVr1ZaxJ40",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "sid={{userSession}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"sku\": \"SKU-BRA-482910\",\r\n    \"category\": \"BRAKES\",\r\n    \"price\": 124.99,\r\n    \"stock\": 42,\r\n    \"images\": [\r\n      \"https://cdn.example.com/parts/1-1.jpg\",\r\n      \"https://cdn.example.com/parts/1-2.jpg\"\r\n    ],\r\n    \"material\": \"Ceramic\",\r\n    \"weight\": 4.85,\r\n    \"color\": \"Matte Black\",\r\n    \"manufacturer\": \"Brembo\",\r\n    \"discountPrice\": 99.5,\r\n    \"discountEndsAt\": \"2026-12-18T13:19:00.000Z\",\r\n    \"compatibleModelIds\": [\r\n      \"3f2504e0-4f89-41d3-9a0c-0305e82c3301\",\r\n      \"7c9e6679-7425-40de-944b-e07fc1f90ae7\"\r\n    ],\r\n    \"translations\": [\r\n      {\r\n        \"locale\": \"en\",\r\n        \"name\": \"OEM Front Ceramic Brake Pad Set\",\r\n        \"description\": \"Low-dust ceramic brake pad assembly for standard road maintenance.\"\r\n      },\r\n      {\r\n        \"locale\": \"de\",\r\n        \"name\": \"OEM Keramik-Bremsbelagsatz Vorne\",\r\n        \"description\": \"Staubarme Keramik-Bremsbeläge in Erstausrüsterqualität.\"\r\n      }\r\n    ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://scootarea-backend.onrender.com/api/parts",
+          "protocol": "https",
+          "host": [
+            "scootarea-backend",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "parts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Regular User - Delete Product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Regular user cannot delete products\", () => {",
+              "    pm.response.to.have.status(403);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "s%3ARcLcvQRoHVsx1DAJBckLkCtd7V1mL9VF.Wdgjifr1bCdXCR%2F7POCfpxZ7F%2FhZyrMeTTVr1ZaxJ40",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "sid={{userSession}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://scootarea-backend.onrender.com/api/parts/659c2af8-71a7-4e8b-8e5b-de41208f876e",
+          "protocol": "https",
+          "host": [
+            "scootarea-backend",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "parts",
+            "659c2af8-71a7-4e8b-8e5b-de41208f876e"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Admin - Create Product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Admin can create product\", () => {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              "",
+              "// 2. Check that response contains a product object",
+              "pm.test(\"Created product is returned\", () => {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(body).to.be.an(\"object\");",
+              "    pm.expect(body).to.have.property(\"id\");",
+              "});",
+              "",
+              "// 3. Check product ID",
+              "pm.test(\"Created product contains valid ID\", () => {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(body.id).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "",
+              "// 4. Check required product fields",
+              "pm.test(\"Product contains required fields\", () => {",
+              "    const body = pm.response.json();",
+              "",
+              "    pm.expect(body).to.have.property(\"sku\");",
+              "    pm.expect(body).to.have.property(\"category\");",
+              "    pm.expect(body).to.have.property(\"price\");",
+              "    pm.expect(body).to.have.property(\"stock\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "s%3A8PaUJW5iAsxAkB5e4lHKt8BiRW2hhx9j.K3mbdxAp41SJB8Ju2MxAm%2BvbAat0pwdaUO5AmJAKsxU",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "sid={{adminSession}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"sku\": \"SKU-BEL-448219\",\r\n  \"category\": \"MOTOR_PARTS\",\r\n  \"price\": 34.0,\r\n  \"stock\": 85,\r\n  \"images\": [\r\n    \"https://cdn.example.com/parts/scooter-cvt-belt-1.jpg\"\r\n  ],\r\n  \"material\": \"Kevlar / Chloroprene Rubber\",\r\n  \"weight\": 0.24,\r\n  \"color\": \"Black\",\r\n  \"manufacturer\": \"Gates\",\r\n  \"discountPrice\": 29.5,\r\n  \"discountEndsAt\": \"2026-12-31T23:59:59Z\",\r\n  \"compatibleModelIds\": [\r\n    \"e24065f0-ec7b-4c3a-8854-355bbd9466cd\"\r\n  ],\r\n  \"translations\": [\r\n    {\r\n      \"locale\": \"en\",\r\n      \"name\": \"Reinforced CVT Drive Belt (743x20x30)\",\r\n      \"description\": \"Kevlar-reinforced V-belt engineered for smooth power transfer, heat resistance, and long service life in scooter CVT transmissions.\"\r\n    },\r\n    {\r\n      \"locale\": \"ka\",\r\n      \"name\": \"გაძლიერებული ვარიატორის ღვედი (743x20x30)\",\r\n      \"description\": \"ქევლარით გაძლიერებული ღვედი სკუტერის გადაცემათა კოლოფში სიმძლავრის გლუვი გადაცემის, მაღალი ტემპერატურისადმი მდგრადობისა და ხანგრძლივი მუშაობისთვის.\"\r\n    }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://scootarea-backend.onrender.com/api/parts/",
+          "protocol": "https",
+          "host": [
+            "scootarea-backend",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "parts",
+            ""
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

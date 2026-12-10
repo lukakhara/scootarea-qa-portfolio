@@ -1,0 +1,157 @@
+{
+  "info": {
+    "_postman_id": "b9a9bec4-0238-44e9-bb7b-e2ec7c561834",
+    "name": "Products",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56675504",
+    "_collection_link": "https://go.postman.co/collection/56675504-b9a9bec4-0238-44e9-bb7b-e2ec7c561834?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GET all Scooters",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response is an object\", () => {",
+              "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"Response have a property data\", () => {",
+              "    pm.expect(pm.response.json()).to.have.property(\"data\");",
+              "});",
+              "pm.test(\"Response have a property meta \", () => {",
+              "    pm.expect(pm.response.json()).to.have.property(\"meta\");",
+              "});",
+              "pm.test(\"Product contains required fields\", () => {",
+              "    const jsonData = pm.response.json();",
+              "",
+              "    pm.expect(jsonData.data).to.be.an(\"array\");",
+              "    pm.expect(jsonData.data.length, \"Data array should not be empty\").to.be.above(0);",
+              "    ",
+              "    const firstProduct = jsonData.data[0];",
+              "    pm.expect(firstProduct).to.have.property(\"id\");",
+              "    pm.expect(firstProduct).to.have.property(\"name\");",
+              "    pm.expect(firstProduct).to.have.property(\"price\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://scootarea-backend.onrender.com/api/scooters",
+          "protocol": "https",
+          "host": [
+            "scootarea-backend",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "scooters"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET scooter by id",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", () => {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response is an object\", () => {",
+              "    pm.expect(pm.response.json()).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"Response have a property data\", () => {",
+              "    pm.expect(pm.response.json()).to.have.property(\"data\");",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://scootarea-backend.onrender.com/api/scooters/e24065f0-ec7b-4c3a-8854-355bbd9466cd",
+          "protocol": "https",
+          "host": [
+            "scootarea-backend",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "scooters",
+            "e24065f0-ec7b-4c3a-8854-355bbd9466cd"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET scooter Invalid product ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"Status code is 404\", () => {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "",
+              "pm.test(\"Content-Type is JSON\", () => {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "});",
+              "",
+              "pm.test(\"Response has an error message\", () => {",
+              "    pm.expect(body).to.have.property(\"message\");",
+              "    pm.expect(body.message).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "",
+              "pm.test(\"Response does not contain scooter data\", () => {",
+              "    pm.expect(body).to.not.have.property(\"data\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://scootarea-backend.onrender.com/api/scooters/00000000-0000-4000-8000-000000000000",
+          "protocol": "https",
+          "host": [
+            "scootarea-backend",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "scooters",
+            "00000000-0000-4000-8000-000000000000"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
