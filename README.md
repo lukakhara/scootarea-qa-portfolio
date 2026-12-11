@@ -3,6 +3,7 @@
 Manual and API testing of **ScootArea**, an electric scooter sales platform (Next.js frontend, REST API, PostgreSQL database).
 
 The project covers test design, test execution, bug reporting, and verification of bugs at the API (Postman) and database (SQL) level.
+
 Every bug is backed by three levels of evidence stored in the repo: a UI screenshot, the Postman request and response, and the SQL query that checks the same value in the database.
 
 ## Scope
