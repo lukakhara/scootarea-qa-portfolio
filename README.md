@@ -104,7 +104,7 @@ Bugs were logged and tracked in Jira (free plan, project `SCOOT`) through the fu
 ![Bug ticket](Jira/bug-ticket-SCRUM-7 (2).png)
 ![Dashboard and filters](Jira/dashboard.png)
 
-Issue export: [`jira/scootarea-issues.csv`](jira/scootarea-issues.csv)
+Issue export: [`jira/scootarea-issues.csv`](Jira/scootarea-issues.csv)
 
 The difference between the three points shows which layer (frontend, backend or database) is the likely source of the bug.
 
