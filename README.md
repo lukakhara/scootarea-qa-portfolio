@@ -95,6 +95,17 @@ For each bug the same value is compared at three points:
 2. **API:** what the backend returns (Postman request)
 3. **UI:** what the user sees
 
+## Bug tracking in Jira
+
+Bugs were logged and tracked in Jira (free plan, project `SCOOT`) through the full lifecycle: To Do → In Progress → Ready for Retest → Done.
+
+![Jira board](Jira/board.png)
+![Bug ticket](Jira/bug-ticket-SCRUM-7.png)
+![Bug ticket](Jira/bug-ticket-SCRUM-7 (2).png)
+![Dashboard and filters](Jira/dashboard.png)
+
+Issue export: [`jira/scootarea-issues.csv`](jira/scootarea-issues.csv)
+
 The difference between the three points shows which layer (frontend, backend or database) is the likely source of the bug.
 
 Example, BUG-REG-001 (duplicate email):
