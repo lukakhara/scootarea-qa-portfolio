@@ -119,9 +119,9 @@ WHERE LOWER(email) = LOWER('johndoe@mail.com');
 
 ## Files
 
-- Test cases: [`test-cases/ScootArea-TestCases.xlsx`](test-cases/ScootArea-TestCases.xlsx)
-- Bug reports: [`bug-reports/ScootArea-BugReports.xlsx`](bug-reports/ScootArea-BugReports.xlsx)
-- Postman collection: [`api-testing/ScootArea.postman_collection.json`](api-testing/ScootArea.postman_collection.json)
+- Test cases: [`test-cases/ScootArea-TestCases.xlsx`](test-cases/ScootArea_Manual_Test_Cases.xlsx)
+- Bug reports: [`bug-reports/ScootArea-BugReports.xlsx`](bug-reports/Scoot_Area_bug_reports.xlsx)
+- Postman collection: [`api-testing/ScootArea.postman_collection.json`](api-testing/Authentication.postman_collection.json)
 - SQL queries: [`sql/bug-queries.sql`](sql/bug-queries.sql)
 - Test summary: [`reports/Test-Summary-Report.md`](reports/Test-Summary-Report.md)
 
