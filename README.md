@@ -101,7 +101,7 @@ Bugs were logged and tracked in Jira (free plan, project `SCOOT`) through the fu
 
 ![Jira board](Jira/board.png)
 ![Bug ticket](Jira/bug-ticket-SCRUM-7.png)
-![Bug ticket](Jira/bug-ticket-SCRUM-7 (2).png)
+![Bug ticket](Jira/bug-ticket-SCRUM-7(2).png)
 ![Dashboard and filters](Jira/dashboard.png)
 
 Issue export: [`jira/scootarea-issues.csv`](Jira/scootarea-issues.csv)
