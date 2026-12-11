@@ -86,7 +86,7 @@ scootarea-qa/
 | `api-testing` | Postman collection and environment (no real tokens or credentials) |
 | `sql` | `SELECT` queries used to verify bugs in the database, with the bug ID in a comment above each query |
 | `reports` | Test summary: pass rate, bugs by severity, risks, release recommendation |
-
+| `jira` | bugs were logged and tracked in Jira (free plan, project `SCOOT`) through the full lifecycle: To Do → In Progress → Ready for Retest → Done (or Reopened).
 ## How a bug is verified
 
 For each bug the same value is compared at three points:
